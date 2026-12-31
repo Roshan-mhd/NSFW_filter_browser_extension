@@ -217,6 +217,25 @@ h1 {
   line-height: 1.5;
 }
 
+.watermark {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.watermark a {
+  color: #9a99aa;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+}
+
+.watermark a:hover,
+.watermark a:focus-visible {
+  color: #7060d7;
+  text-decoration: underline;
+}
+
 .switch {
   position: relative;
   width: 39px;

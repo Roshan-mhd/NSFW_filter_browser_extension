@@ -35,8 +35,7 @@ function App() {
     const handleStorageChange = (changes, areaName) => {
       if (areaName !== "local") return;
       setEnabled((current) => ({
-        images:
-          changes.imageFilteringEnabled?.newValue ?? current.images,
+        images: changes.imageFilteringEnabled?.newValue ?? current.images,
         text: changes.textFilteringEnabled?.newValue ?? current.text,
       }));
     };
@@ -48,10 +47,14 @@ function App() {
     setEnabled((current) => {
       const next = { ...current, [id]: !current[id] };
       if (typeof chrome !== "undefined" && chrome.storage?.local) {
-        const settingName = id === "images" ? "imageFilteringEnabled" : "textFilteringEnabled";
+        const settingName =
+          id === "images" ? "imageFilteringEnabled" : "textFilteringEnabled";
         chrome.storage.local.set({ [settingName]: next[id] }, () => {
           if (chrome.runtime.lastError) {
-            console.error("Could not save the filtering preference.", chrome.runtime.lastError);
+            console.error(
+              "Could not save the filtering preference.",
+              chrome.runtime.lastError,
+            );
           }
         });
       }
@@ -105,13 +108,15 @@ function App() {
           ))}
         </div>
       </section>
-      <p className="scan-note">
-        Text checks use a local English keyword list; editable fields and code
-        are left alone.{" "}
-        Unchecked visuals stay blurred during scanning. Detected media is
-        covered with your meme. Some protected video streams may not allow
-        frame scanning.
-      </p>
+      <footer className="watermark">
+        <a
+          href="https://github.com/Roshan-mhd"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          github.com/Roshan-mhd
+        </a>
+      </footer>
     </main>
   );
 }
