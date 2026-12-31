@@ -1,0 +1,47 @@
+{
+  "name": "Thirst Trap - NSFW Filter",
+  "description": "A preview of customizable browsing content filters.",
+  "version": "1.0",
+  "manifest_version": 3,
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "dist/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "dist/content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "models/mobilenet_v2/*",
+        "dist/models/mobilenet_v2/*",
+        "meme.gif",
+        "dist/meme.gif"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ],
+  "action": {
+    "default_popup": "dist/index.html",
+    "default_icon": "dist/logo_icon.png"
+  }
+}
